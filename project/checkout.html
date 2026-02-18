@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout | CHALHER PARIS</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="grain"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <button class="icon-button" id="menuButton" aria-label="Ouvrir le menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+      <a class="logo" href="index.html">CHALHER <span>PARIS</span></a>
+
+      <div class="header-actions">
+        <div class="search-field">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input id="siteSearch" type="search" placeholder="Rechercher un châle" aria-label="Recherche">
+          <div id="searchResults" class="search-dropdown"></div>
+        </div>
+        <a href="auth.html" class="icon-button" aria-label="Compte">
+          <i class="fa-regular fa-user"></i>
+        </a>
+        <button class="icon-button cart-button" id="cartButton" aria-label="Panier">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <aside class="menu-drawer" id="menuDrawer">
+    <div class="menu-panel">
+      <button class="drawer-close" id="menuClose" aria-label="Fermer le menu">×</button>
+      <nav class="menu-links">
+        <a href="index.html">L'accueil</a>
+        <a href="index.html#about">À propos</a>
+        <a href="collection.html">Notre Collection</a>
+      </nav>
+    </div>
+  </aside>
+
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-panel">
+      <div class="drawer-header">
+        <h3>Votre panier</h3>
+        <button class="drawer-close" id="cartClose" aria-label="Fermer le panier">×</button>
+      </div>
+      <div id="cartItems" class="cart-items"></div>
+      <div class="cart-summary">
+        <div>
+          <span>Total</span>
+          <strong id="cartTotal">0,00 €</strong>
+        </div>
+        <a class="btn-primary" href="checkout.html">Passer à la caisse</a>
+      </div>
+    </div>
+  </aside>
+
+  <main class="checkout">
+    <section class="checkout-form">
+      <h1>Paiement sécurisé</h1>
+      <p>Finalisez votre commande CHALHER PARIS avec une méthode de paiement premium.</p>
+
+      <form id="checkoutForm">
+        <div class="form-grid">
+          <label>
+            Nom complet
+            <input type="text" required>
+          </label>
+          <label>
+            Email
+            <input type="email" required>
+          </label>
+          <label>
+            Téléphone
+            <input type="tel" required>
+          </label>
+          <label>
+            Adresse
+            <input type="text" required>
+          </label>
+          <label>
+            Ville
+            <input type="text" required>
+          </label>
+          <label>
+            Code postal
+            <input type="text" required>
+          </label>
+          <label>
+            Pays
+            <input type="text" required>
+          </label>
+        </div>
+
+        <div class="payment-tabs">
+          <button type="button" class="payment-tab active" data-payment="cardPanel">Carte Bancaire</button>
+          <button type="button" class="payment-tab" data-payment="paypalPanel">PayPal</button>
+          <button type="button" class="payment-tab" data-payment="transferPanel">Virement Bancaire</button>
+          <button type="button" class="payment-tab" data-payment="codPanel">Paiement à la livraison</button>
+        </div>
+
+        <div class="payment-panels">
+          <div class="payment-panel active" id="cardPanel">
+            <div class="form-grid">
+              <label>
+                Numéro de carte
+                <input type="text" placeholder="0000 0000 0000 0000" required>
+              </label>
+              <label>
+                Expiration
+                <input type="text" placeholder="MM/AA" required>
+              </label>
+              <label>
+                CVV
+                <input type="text" placeholder="000" required>
+              </label>
+            </div>
+          </div>
+          <div class="payment-panel" id="paypalPanel">
+            <p>Paiement rapide et sécurisé via PayPal.</p>
+            <button type="button" class="btn-outline">Payer avec PayPal</button>
+          </div>
+          <div class="payment-panel" id="transferPanel">
+            <p>Utilisez les informations RIB suivantes pour votre virement :</p>
+            <div class="rib-box">
+              <p><strong>Banque:</strong> CHALHER PARIS BANK</p>
+              <p><strong>IBAN:</strong> FR76 3000 4000 5000 6000 0000 123</p>
+              <p><strong>BIC:</strong> CHALFRPP</p>
+            </div>
+          </div>
+          <div class="payment-panel" id="codPanel">
+            <p>Paiement à la livraison disponible sur sélection.</p>
+            <p>Un conseiller confirmera votre commande sous 24h.</p>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-primary">Confirmer la commande</button>
+      </form>
+    </section>
+
+    <aside class="checkout-summary">
+      <h2>Récapitulatif</h2>
+      <div id="orderItems"></div>
+      <div class="summary-totals">
+        <div>
+          <span>Sous-total</span>
+          <strong id="subtotal">0,00 €</strong>
+        </div>
+        <div>
+          <span>Total</span>
+          <strong id="total">0,00 €</strong>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <p class="footer-title">CHALHER PARIS</p>
+        <p class="footer-text">Maison parisienne dédiée au châle de luxe.</p>
+      </div>
+      <div>
+        <p class="footer-title">Boutique</p>
+        <a href="collection.html">Notre Collection</a>
+        <a href="checkout.html">Paiement</a>
+      </div>
+      <div>
+        <p class="footer-title">Assistance</p>
+        <a href="auth.html">Compte</a>
+        <a href="index.html#about">À propos</a>
+      </div>
+      <div>
+        <p class="footer-title">Suivez-nous</p>
+        <div class="social-links">
+          <a href="https://instagram.com/chalherparis" target="_blank" rel="noreferrer" aria-label="Instagram">
+            <i class="fa-brands fa-instagram"></i>
+          </a>
+          <a href="https://wa.me/212XXXXXXXXX?text=Bonjour%20Chalher%20Paris,%20je%20suis%20int%C3%A9ress%C3%A9(e)%20par%20vos%20ch%C3%A2les." target="_blank" rel="noreferrer" aria-label="WhatsApp">
+            <i class="fa-brands fa-whatsapp"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+    <p class="footer-bottom">© 2026 CHALHER PARIS. Tous droits réservés.</p>
+  </footer>
+
+  <a class="whatsapp-float" href="https://wa.me/212XXXXXXXXX?text=Bonjour%20Chalher%20Paris,%20je%20suis%20int%C3%A9ress%C3%A9(e)%20par%20vos%20ch%C3%A2les." target="_blank" rel="noreferrer" aria-label="WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <script type="module" src="checkout.js"></script>
+</body>
+</html>

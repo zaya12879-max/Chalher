@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CHALHER PARIS | Châles de Luxe</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="grain"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <button class="icon-button" id="menuButton" aria-label="Ouvrir le menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+      <a class="logo" href="index.html">CHALHER <span>PARIS</span></a>
+
+      <div class="header-actions">
+        <div class="search-field">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input id="siteSearch" type="search" placeholder="Rechercher un châle" aria-label="Recherche">
+          <div id="searchResults" class="search-dropdown"></div>
+        </div>
+        <a href="auth.html" class="icon-button" aria-label="Compte">
+          <i class="fa-regular fa-user"></i>
+        </a>
+        <button class="icon-button cart-button" id="cartButton" aria-label="Panier">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <aside class="menu-drawer" id="menuDrawer">
+    <div class="menu-panel">
+      <button class="drawer-close" id="menuClose" aria-label="Fermer le menu">×</button>
+      <nav class="menu-links">
+        <a href="index.html">L'accueil</a>
+        <a href="index.html#about">À propos</a>
+        <a href="collection.html">Notre Collection</a>
+      </nav>
+    </div>
+  </aside>
+
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-panel">
+      <div class="drawer-header">
+        <h3>Votre panier</h3>
+        <button class="drawer-close" id="cartClose" aria-label="Fermer le panier">×</button>
+      </div>
+      <div id="cartItems" class="cart-items"></div>
+      <div class="cart-summary">
+        <div>
+          <span>Total</span>
+          <strong id="cartTotal">0,00 €</strong>
+        </div>
+        <a class="btn-primary" href="checkout.html">Passer à la caisse</a>
+      </div>
+    </div>
+  </aside>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <p class="eyebrow">Maison CHALHER PARIS</p>
+        <h1>Châles d'exception, élégance intemporelle.</h1>
+        <p class="hero-subtitle">Une sélection premium de châles en fourrure, paisley, soie et léopard, façonnée pour les silhouettes modernes.</p>
+        <div class="hero-actions">
+          <a href="collection.html" class="btn-primary">Découvrir la collection</a>
+          <a href="#featured" class="btn-outline">Nos pièces iconiques</a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <img src="/images/hijab0.jpeg" alt="Châle signature CHALHER PARIS">
+      </div>
+    </section>
+
+    <section class="value-strip">
+      <div>
+        <span>Livraison internationale</span>
+        <p>Service premium, suivi personnalisé.</p>
+      </div>
+      <div>
+        <span>Atelier parisien</span>
+        <p>Finitions main, qualité couture.</p>
+      </div>
+      <div>
+        <span>Emballage signature</span>
+        <p>Un écrin luxueux pour chaque pièce.</p>
+      </div>
+    </section>
+
+    <section class="featured" id="featured">
+      <div class="section-heading">
+        <h2>Pièces iconiques</h2>
+        <a href="collection.html" class="text-link">Voir toute la collection</a>
+      </div>
+      <div class="grid" id="featuredGrid"></div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="about-card">
+        <h2>À propos de CHALHER PARIS</h2>
+        <p>CHALHER PARIS célèbre l'art du châle avec des matières nobles, des finitions irréprochables et une esthétique minimaliste. Chaque pièce est pensée pour magnifier la silhouette, des soirées couture aux instants quotidiens.</p>
+        <a href="collection.html" class="btn-ghost">Explorer nos créations</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <p class="footer-title">CHALHER PARIS</p>
+        <p class="footer-text">Maison parisienne dédiée au châle de luxe.</p>
+      </div>
+      <div>
+        <p class="footer-title">Boutique</p>
+        <a href="collection.html">Notre Collection</a>
+        <a href="checkout.html">Paiement</a>
+      </div>
+      <div>
+        <p class="footer-title">Assistance</p>
+        <a href="auth.html">Compte</a>
+        <a href="index.html#about">À propos</a>
+      </div>
+      <div>
+        <p class="footer-title">Suivez-nous</p>
+        <div class="social-links">
+          <a href="https://instagram.com/chalherparis" target="_blank" rel="noreferrer" aria-label="Instagram">
+            <i class="fa-brands fa-instagram"></i>
+          </a>
+          <a href="https://wa.me/212XXXXXXXXX?text=Bonjour%20Chalher%20Paris,%20je%20suis%20int%C3%A9ress%C3%A9(e)%20par%20vos%20ch%C3%A2les." target="_blank" rel="noreferrer" aria-label="WhatsApp">
+            <i class="fa-brands fa-whatsapp"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+    <p class="footer-bottom">© 2026 CHALHER PARIS. Tous droits réservés.</p>
+  </footer>
+
+  <a class="whatsapp-float" href="https://wa.me/212XXXXXXXXX?text=Bonjour%20Chalher%20Paris,%20je%20suis%20int%C3%A9ress%C3%A9(e)%20par%20vos%20ch%C3%A2les." target="_blank" rel="noreferrer" aria-label="WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
